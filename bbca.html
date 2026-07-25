@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>终极宇宙之战</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(135deg,#000000,#111111);
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    padding:40px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    color:#00ffff;
+}
+
+#story{
+    margin-top:30px;
+    font-size:20px;
+    min-height:150px;
+    line-height:1.6;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 30px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    background:#ff9800;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff5722;
+    transform:scale(1.1);
+}
+
+#ending{
+    margin-top:40px;
+    font-size:32px;
+    color:red;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>英雄集结 · 终极决战</h1>
+<div id="story"></div>
+<div id="choices"></div>
+<div id="ending"></div>
+</div>
+
+<audio id="laugh">
+<source src="https://www.soundjay.com/human/laugh-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let step = 0;
+
+const storyText = [
+"1. 黑暗降临，刘昊霖统治了整座城市。",
+"2. 天空被乌云覆盖，电闪雷鸣。",
+"3. 人们在恐惧中呼喊英雄的名字。",
+"4. 王帅宁站在高楼之巅，目光坚定。",
+"5. 孙济轩从光芒中走出，与他并肩而立。",
+"6. 两人决定共同对抗黑暗。",
+"7. 黑暗军团从地面涌现。",
+"8. 王帅宁释放雷霆之力。",
+"9. 孙济轩展开光明护盾。",
+"10. 第一波敌人被击退。",
+"11. 然而天空裂开，出现巨型黑暗战舰。",
+"12. 城市陷入更深的危机。",
+"13. 两人冲入战舰内部。",
+"14. 机械守卫疯狂攻击。",
+"15. 雷霆与光明交织成能量风暴。",
+"16. 战舰核心开始崩溃。",
+"17. 刘昊霖的投影出现冷笑。",
+"18. '你们无法阻止我。' 他低声说道。",
+"19. 黑暗能量席卷整个空间。",
+"20. 王帅宁受伤倒地。",
+"21. 孙济轩将力量注入他体内。",
+"22. 两人力量共鸣。",
+"23. 合体光雷之力觉醒。",
+"24. 战舰彻底爆炸。",
+"25. 最终决战在黑暗王座展开。",
+"26. 刘昊霖释放终极黑暗。",
+"27. 光明雷霆审判降临。",
+"28. 黑暗逐渐瓦解。",
+"29. 刘昊霖在强光中消散。",
+"30. 宇宙恢复和平，英雄屹立在黎明之中。"
+];
+
+const storyDiv = document.getElementById("story");
+const choicesDiv = document.getElementById("choices");
+const endingDiv = document.getElementById("ending");
+const laugh = document.getElementById("laugh");
+
+function nextScene(){
+
+    storyDiv.innerHTML = storyText[step];
+
+    if(step < storyText.length - 1){
+        choicesDiv.innerHTML = "<button onclick='nextScene()'>继续战斗</button>";
+    }else{
+        choicesDiv.innerHTML = "";
+        endingDiv.innerHTML = "🔥 lcr才是这个世界的主人 🔥";
+
+        laugh.currentTime = 0;
+        laugh.play().catch(()=>{});
+    }
+
+    step++;
+}
+
+nextScene();
+
+</script>
+
+</body>
+</html>
